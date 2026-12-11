@@ -44,12 +44,14 @@ amountCards.forEach((card) => {
 
 customInput.addEventListener("input", () => {
   const value = Number(customInput.value || 0);
-  if (value > 0) {
+  if (Number.isFinite(value) && value > 0) {
     const formatted = value.toLocaleString("pt-BR", {
       style: "currency",
       currency: "BRL"
     });
     impactNote.innerHTML = `<span></span> Com <strong>${formatted}</strong> você fortalece os atendimentos e projetos da APAE Videira!`;
+  } else {
+    impactNote.innerHTML = `<span></span> ${impactTexts.custom}`;
   }
 });
 
