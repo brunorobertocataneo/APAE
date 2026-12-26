@@ -13,13 +13,19 @@ const impactTexts = {
   custom: "Sua doação personalizada vira cuidado, inclusão e oportunidades reais."
 };
 
+function atualizarMenu(aberto) {
+  nav.classList.toggle("open", aberto);
+  menuToggle.setAttribute("aria-expanded", String(aberto));
+}
+
+atualizarMenu(nav.classList.contains("open"));
 menuToggle.addEventListener("click", () => {
-  nav.classList.toggle("open");
+  atualizarMenu(!nav.classList.contains("open"));
 });
 
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
-    nav.classList.remove("open");
+    atualizarMenu(false);
   });
 });
 
