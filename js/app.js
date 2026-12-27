@@ -30,9 +30,13 @@ navLinks.forEach((link) => {
 });
 
 amountCards.forEach((card) => {
+  card.setAttribute("aria-pressed", String(card.classList.contains("selected")));
   card.addEventListener("click", () => {
-    amountCards.forEach((item) => item.classList.remove("selected"));
-    card.classList.add("selected");
+    amountCards.forEach((item) => {
+      const selecionado = item === card;
+      item.classList.toggle("selected", selecionado);
+      item.setAttribute("aria-pressed", String(selecionado));
+    });
 
     const value = card.dataset.value;
     const isCustom = value === "0";
