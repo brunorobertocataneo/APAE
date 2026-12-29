@@ -76,7 +76,13 @@ const setActiveLink = () => {
   if (!current) return;
 
   navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
+    const isCurrent = link.getAttribute("href") === `#${current.id}`;
+    link.classList.toggle("active", isCurrent);
+    if (isCurrent) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
 };
 
