@@ -23,6 +23,14 @@ menuToggle.addEventListener("click", () => {
   atualizarMenu(!nav.classList.contains("open"));
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !nav.classList.contains("open")) return;
+
+  const focoNoMenu = nav.contains(document.activeElement);
+  atualizarMenu(false);
+  if (focoNoMenu) menuToggle.focus();
+});
+
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
     atualizarMenu(false);
