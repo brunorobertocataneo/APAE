@@ -16,6 +16,7 @@ const impactTexts = {
 function atualizarMenu(aberto) {
   nav.classList.toggle("open", aberto);
   menuToggle.setAttribute("aria-expanded", String(aberto));
+  menuToggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
 }
 
 atualizarMenu(nav.classList.contains("open"));
